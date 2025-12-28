@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UNC0VER // Mobile Ops Deck</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#02030a">
+
+    <!-- Favicon / App Icon -->
+    <link rel="icon" type="image/jpeg" href="uncover.jpg">
+    <link rel="apple-touch-icon" href="uncover.jpg">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-root">
+
+        <!-- =====================================================
+             BOOT / SECURE BOOT SPLASH
+             ===================================================== -->
+        <section id="boot-screen" aria-label="Boot Sequence">
+            <div class="boot-safe-area">
+                <header class="boot-header">
+                    <div class="boot-logo-mark">
+                        <img src="uncover.jpg" alt="UNC0VER Logo" class="boot-logo-img">
+                    </div>
+
+                    <div class="boot-title-block">
+                        <h1 class="boot-title">UNC0VER // Mobile Ops Deck</h1>
+                        <p class="boot-subtitle">TRM: Secure Mobile Intrusion Layer v1.0</p>
+                    </div>
+                </header>
+
+                <main class="boot-main">
+                    <div class="boot-terminal-frame">
+                        <div class="boot-terminal-overlay"></div>
+                        <pre
+                            class="boot-terminal-log"
+                            id="boot-log"
+                            aria-live="polite"
+                        ></pre>
+                    </div>
+                </main>
+
+                <footer class="boot-footer">
+                    <span class="boot-status-label" id="boot-status">
+                        STATUS: ARMING PAYLOADS…
+                    </span>
+                </footer>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             MAIN APP SHELL
+             ===================================================== -->
+        <section id="app-shell" aria-label="UNC0VER App Shell" hidden>
+            <div class="app-safe-area">
+
+                <!-- ==========================
+                     TOP STATUS BAR
+                     ========================== -->
+                <header id="top-bar">
+                    <div class="top-left">
+                        <div class="top-logo-mark">
+                            <!-- UNC0VER icon -->
+                            <img src="uncover.jpg" alt="UNC0VER Logo" class="top-logo-img">
+                        </div>
+                    </div>
+                    <div class="top-center">
+                        <h2 id="top-title">MAYHEM</h2>
+                        <p id="top-subline" class="top-subline">
+                            Payload Deck · All operations authorized for live deployment
+                        </p>
+                    </div>
+                    <div class="top-right">
+                        <button
+                            class="shield-indicator"
+                            id="shield-indicator"
+                            aria-label="Ops Shield Status"
+                        >
+                            <span class="shield-pip"></span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- ==========================
+                     MAIN VIEWPORT
+                     ========================== -->
+                <main id="view-container" aria-live="polite">
+
+                    <!-- ======================
+                         MAYHEM VIEW
+                         ====================== -->
+                    <section
+                        id="view-mayhem"
+                        class="app-view is-active"
+                        data-view="mayhem"
+                        aria-label="Mayhem Payload Deck"
+                    >
+                        <header class="view-header">
+                            <h3 class="view-title">Mayhem Payload Deck</h3>
+                            <p class="view-subtitle">
+                                Deploy preloaded exploits, traffic disruption protocols, and signal jammers with surgical precision.
+                                Unauthorized execution may trigger countermeasures and legal retaliation.
+                            </p>
+                        </header>
+
+                        <!-- Quick stats strip -->
+                        <section class="stats-strip" aria-label="Ops Snapshot">
+                            <div class="stat-pill">
+                                <span class="stat-label">Payloads</span>
+                                <span class="stat-value">06</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-label">Profile</span>
+                                <span class="stat-value">TACTICAL</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-label">Risk Mode</span>
+                                <span class="stat-value stat-danger">HIGH</span>
+                            </div>
+                        </section>
+
+                        <!-- Payload cards -->
+                        <section class="payload-list" aria-label="Available Payloads">
+
+                            <!-- Payload 1 -->
+                            <article class="payload-card" data-payload-id="traffic-desync">
+                                <header class="payload-header">
+                                    <div class="payload-chip-row">
+                                        <span class="payload-chip chip-live">LIVE PROFILE</span>
+                                        <span class="payload-chip chip-zone">ZONE: GRID-07</span>
+                                    </div>
+                                    <h4 class="payload-title">Traffic Signal Desync</h4>
+                                    <p class="payload-tagline">
+                                        Offset intersection timing by microseconds to desync local grids.
+                                    </p>
+                                </header>
+                                <div class="payload-meta">
+                                    <span class="payload-tag risk-high">Risk: HIGH</span>
+                                    <span class="payload-tag scope-local">Scope: Local Grid</span>
+                                    <span class="payload-tag">Latency: 32–88ms</span>
+                                </div>
+                                <footer class="payload-footer">
+                                    <button class="payload-execute-btn" data-execute>
+                                        EXECUTE PAYLOAD
+                                    </button>
+                                    <span class="payload-last-run" data-last-run>
+                                        Last run: never
+                                    </span>
+                                </footer>
+                            </article>
+
+                            <!-- Payload 2 -->
+                            <article class="payload-card" data-payload-id="atm-phantom-ping">
+                                <header class="payload-header">
+                                    <div class="payload-chip-row">
+                                        <span class="payload-chip chip-test">SANDBOX</span>
+                                        <span class="payload-chip chip-zone">ATM NET-02</span>
+                                    </div>
+                                    <h4 class="payload-title">ATM Phantom Ping</h4>
+                                    <p class="payload-tagline">
+                                        Inject ghost withdrawal telemetry into remote cash endpoints.
+                                    </p>
+                                </header>
+                                <div class="payload-meta">
+                                    <span class="payload-tag risk-medium">Risk: MEDIUM</span>
+                                    <span class="payload-tag scope-remote">Scope: Remote Nodes</span>
+                                    <span class="payload-tag">Burst: 3–7 events</span>
+                                </div>
+                                <footer class="payload-footer">
+                                    <button class="payload-execute-btn" data-execute>
+                                        EXECUTE PAYLOAD
+                                    </button>
+                                    <span class="payload-last-run" data-last-run>
+                                        Last run: never
+                                    </span>
+                                </footer>
+                            </article>
+
+                            <!-- Payload 3 -->
+                            <article class="payload-card" data-payload-id="tower-spoof">
+                                <header class="payload-header">
+                                    <div class="payload-chip-row">
+                                        <span class="payload-chip chip-live">LIVE PROFILE</span>
+                                        <span class="payload-chip chip-zone">CELL RING-4</span>
+                                    </div>
+                                    <h4 class="payload-title">Cell Tower Spoof</h4>
+                                    <p class="payload-tagline">
+                                        Broadcast phantom beacon frames to jitter handoffs between towers.
+                                    </p>
+                                </header>
+                                <div class="payload-meta">
+                                    <span class="payload-tag risk-high">Risk: HIGH</span>
+                                    <span class="payload-tag scope-wide">Scope: Metro Span</span>
+                                    <span class="payload-tag">Noise: 18dB</span>
+                                </div>
+                                <footer class="payload-footer">
+                                    <button class="payload-execute-btn" data-execute>
+                                        EXECUTE PAYLOAD
+                                    </button>
+                                    <span class="payload-last-run" data-last-run>
+                                        Last run: never
+                                    </span>
+                                </footer>
+                            </article>
+
+                            <!-- Payload 4 -->
+                            <article class="payload-card" data-payload-id="cam-swarm">
+                                <header class="payload-header">
+                                    <div class="payload-chip-row">
+                                        <span class="payload-chip chip-test">VISUAL</span>
+                                        <span class="payload-chip chip-zone">OPTIC MESH</span>
+                                    </div>
+                                    <h4 class="payload-title">Cam Swarm Blur</h4>
+                                    <p class="payload-tagline">
+                                        Overlay distortion swarms on CCTV endpoints.
+                                    </p>
+                                </header>
+                                <div class="payload-meta">
+                                    <span class="payload-tag risk-low">Risk: LOW</span>
+                                    <span class="payload-tag scope-line">Scope: Line-of-Sight</span>
+                                    <span class="payload-tag">Frame loss: 3–5%</span>
+                                </div>
+                                <footer class="payload-footer">
+                                    <button class="payload-execute-btn" data-execute>
+                                        EXECUTE PAYLOAD
+                                    </button>
+                                    <span class="payload-last-run" data-last-run>
+                                        Last run: never
+                                    </span>
+                                </footer>
+                            </article>
+
+                            <!-- Payload 5 -->
+                            <article class="payload-card" data-payload-id="ledger-fog">
+                                <header class="payload-header">
+                                    <div class="payload-chip-row">
+                                        <span class="payload-chip chip-test">SIM</span>
+                                        <span class="payload-chip chip-zone">LEDGER BUS</span>
+                                    </div>
+                                    <h4 class="payload-title">Ledger Fog Injection</h4>
+                                    <p class="payload-tagline">
+                                        Flood transaction logs with synthetic micro-events to blur patterns.
+                                    </p>
+                                </header>
+                                <div class="payload-meta">
+                                    <span class="payload-tag risk-medium">Risk: MEDIUM</span>
+                                    <span class="payload-tag scope-digital">Scope: Ledger Mesh</span>
+                                    <span class="payload-tag">Entropy: 0.91</span>
+                                </div>
+                                <footer class="payload-footer">
+                                    <button class="payload-execute-btn" data-execute>
+                                        EXECUTE PAYLOAD
+                                    </button>
+                                    <span class="payload-last-run" data-last-run>
+                                        Last run: never
+                                    </span>
+                                </footer>
+                            </article>
+
+                            <!-- Payload 6 – NetCrawl Recon -->
+                            <article class="payload-card" data-payload-id="netcrawl-recon">
+                                <header class="payload-header">
+                                    <div class="payload-chip-row">
+                                        <span class="payload-chip chip-live">LIVE PROFILE</span>
+                                        <span class="payload-chip chip-zone">NET EDGE</span>
+                                    </div>
+                                    <h4 class="payload-title">NetCrawl Recon</h4>
+                                    <p class="payload-tagline">
+                                        Sweep the current session’s public edge and surface IPv4 / IPv6 identifiers for exfil staging.
+                                    </p>
+                                </header>
+                                <div class="payload-meta">
+                                    <span class="payload-tag risk-low">Risk: LOW</span>
+                                    <span class="payload-tag scope-digital">Scope: Network Edge</span>
+                                    <span class="payload-tag">Window: ~4s capture</span>
+                                </div>
+                                <footer class="payload-footer">
+                                    <button class="payload-execute-btn" data-execute>
+                                        EXECUTE PAYLOAD
+                                    </button>
+                                    <span class="payload-last-run" data-last-run>
+                                        Last run: never
+                                    </span>
+                                </footer>
+                            </article>
+
+                        </section>
+                    </section>
+
+                    <!-- ======================
+                         MANIFEST VIEW
+                         ====================== -->
+                    <section
+                        id="view-manifest"
+                        class="app-view"
+                        data-view="manifest"
+                        aria-label="Manifest Device Layer"
+                        hidden
+                    >
+                        <header class="view-header">
+                            <h3 class="view-title">Manifest Device Layer</h3>
+                            <p class="view-subtitle">
+                                  Inject false states across battery, Wi-Fi, GPS, and notification channels.
+                            </p>
+                        </header>
+
+                        <section class="manifest-grid" aria-label="Spoof Toggles">
+                            <article class="manifest-card">
+                                <h4 class="manifest-card-title">Battery Spoofer</h4>
+                                <p class="manifest-card-copy">
+                                    Fake aggressive drain curves to make the device look like it’s under heavy load.
+                                </p>
+                                <button
+                                    type="button"
+                                    class="manifest-toggle-btn"
+                                    data-manifest-toggle="battery"
+                                >
+                                    Toggle Battery Spoofer
+                                </button>
+                            </article>
+
+                            <article class="manifest-card">
+                                <h4 class="manifest-card-title">Wi-Fi Cloak</h4>
+                                <p class="manifest-card-copy">
+                                    Scramble SSID telemetry and make network scans look noisy and unstable.
+                                </p>
+                                <button
+                                    type="button"
+                                    class="manifest-toggle-btn"
+                                    data-manifest-toggle="wifi"
+                                >
+                                    Toggle Wi-Fi Cloak
+                                </button>
+                            </article>
+
+                            <article class="manifest-card">
+                                <h4 class="manifest-card-title">Notification Scrambler</h4>
+                                <p class="manifest-card-copy">
+                                    Randomize visual timestamps to make alerts look out-of-order and chaotic.
+                                </p>
+                                <button
+                                    type="button"
+                                    class="manifest-toggle-btn"
+                                    data-manifest-toggle="notify"
+                                >
+                                    Toggle Scrambler
+                                </button>
+                            </article>
+
+                            <!-- GeoGhost toggles -->
+                            <article class="manifest-card">
+                                <h4 class="manifest-card-title">GeoGhost</h4>
+                                <p class="manifest-card-copy">
+                                    Freeze, kill, or spoof your visible location state for OS-level roleplay.
+                                </p>
+                                <button
+                                    type="button"
+                                    class="manifest-toggle-btn"
+                                    data-manifest-toggle="geo-freeze"
+                                >
+                                    Freeze Location
+                                </button>
+                                <button
+                                    type="button"
+                                    class="manifest-toggle-btn"
+                                    data-manifest-toggle="geo-off"
+                                >
+                                    Turn Location Off
+                                </button>
+                                <button
+                                    type="button"
+                                    class="manifest-toggle-btn"
+                                    data-manifest-toggle="geo-spoof-mode"
+                                >
+                                    Spoof Location Mode
+                                </button>
+                            </article>
+                        </section>
+
+                        <section class="manifest-gps" aria-label="GPS Mirage Profile">
+                            <header class="manifest-gps-header">
+                                <h4 class="manifest-card-title">GPS Mirage</h4>
+                                <p class="manifest-card-copy">
+                                    Route your “simulated” location feed through prebuilt movement profiles.
+                                </p>
+                            </header>
+                            <div class="manifest-field-group">
+                                <label for="gps-profile" class="manifest-label">
+                                    Active GPS Profile
+                                </label>
+                                <select id="gps-profile" class="manifest-select">
+                                    <option value="off">Off · Live coordinates</option>
+                                    <option value="coast">Returning Home · Work - Home</option>
+                                    <option value="coast">Returning Home · Ulta - Home</option>
+                                    <option value="loop">Downtown Loop · Grid walk</option>
+                                    <option value="coast">Coastal Highway · Drift route</option>
+                                    <option value="idle">Static Home · AFK lock</option>
+                                    <option value="idle">Static Rooftop · AFK lock</option>
+                                </select>
+                            </div>
+                        </section>
+
+                        <!-- GeoGhost spoof input -->
+                        <section class="manifest-gps" aria-label="GeoGhost Spoof Input">
+                            <header class="manifest-gps-header">
+                                <h4 class="manifest-card-title">GeoGhost Target</h4>
+                                <p class="manifest-card-copy">
+                                    Feed GeoGhost an address or GPS coordinates to visually relocate this device.
+                                </p>
+                            </header>
+                            <div class="manifest-field-group">
+                                <label for="geoghost-target" class="manifest-label">
+                                    Spoof to Address / Coordinates
+                                </label>
+                                <input
+                                    id="geoghost-target"
+                                    type="text"
+                                    class="dropbox-input"
+                                    placeholder="ex: 1 Market St, San Francisco or 37.7749, -122.4194"
+                                    autocapitalize="none"
+                                    autocomplete="off"
+                                    autocorrect="off"
+                                >
+                            </div>
+                            <button
+                                type="button"
+                                id="geoghost-spoof-btn"
+                                class="dropbox-add-btn"
+                            >
+                                Spoof Location
+                            </button>
+                            <button
+                                type="button"
+                                id="geoghost-restore-btn"
+                                class="dropbox-add-btn"
+                            >
+                                Restore Location
+                            </button>
+                        </section>
+
+                        <!-- Jailbreak section -->
+                        <section class="manifest-gps" aria-label="Jailbreak Tools">
+                            <header class="manifest-gps-header">
+                                <h4 class="manifest-card-title">Jailbreak</h4>
+                                <p class="manifest-card-copy">
+                                    Dopamine, a rootless jailbreak .ipa for signing and deploying new OS.
+                                </p>
+                            </header>
+                            <div class="manifest-field-group">
+                                <button
+                                    type="button"
+                                    id="jailbreak-dopamine-btn"
+                                    class="manifest-toggle-btn manifest-jailbreak-btn"
+                                >
+                                    Dopamine
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- mSpy section -->
+                        <section class="manifest-gps" aria-label="Siphon Monitoring Suite">
+                            <header class="manifest-gps-header">
+                                <h4 class="manifest-card-title">Siphon</h4>
+                                <p class="manifest-card-copy">
+                                    Stage a third-party monitoring profile (mSpy) to exfiltrate activity logs from iOS, Android, Windows, and macOS clients.
+                                </p>
+                            </header>
+                            <div class="manifest-field-group">
+                                <button
+                                    type="button"
+                                    id="mspy-btn"
+                                    class="manifest-toggle-btn manifest-mspy-btn"
+                                >
+                                    mSpy
+                                </button>
+                            </div>
+                        </section>
+                    </section>
+
+                    <!-- ======================
+                         DROPBOX VIEW
+                         ====================== -->
+                    <section
+                        id="view-dropbox"
+                        class="app-view"
+                        data-view="dropbox"
+                        aria-label="Ops Dropbox Vault"
+                        hidden
+                    >
+                        <header class="view-header">
+                            <h3 class="view-title">Ops Dropbox Vault</h3>
+                            <p class="view-subtitle">
+                                  Plant false digital evidence—labels, tags, and attachments—sealed within local storage.
+                            </p>
+                        </header>
+
+                        <section class="dropbox-body">
+                            <article class="dropbox-card">
+                                <p class="dropbox-message">
+                                    Add artifacts with a label, tag, and optional attachments. Nothing is uploaded; entries
+                                    live only inside this device’s storage so you can role-play drop operations.
+                                </p>
+
+                                <!-- Add artifact form -->
+                                <form id="dropbox-form" class="dropbox-form" autocomplete="off">
+                                    <div class="dropbox-field-group">
+                                        <label for="dropbox-name" class="dropbox-label">Artifact Label</label>
+                                        <input
+                                            id="dropbox-name"
+                                            class="dropbox-input"
+                                            type="text"
+                                            placeholder="ex: tax2024.pdf"
+                                            autocapitalize="none"
+                                            autocomplete="off"
+                                            autocorrect="off"
+                                        >
+                                    </div>
+
+                                    <div class="dropbox-field-group">
+                                        <label for="dropbox-tag" class="dropbox-label">Tag</label>
+                                        <input
+                                            id="dropbox-tag"
+                                            class="dropbox-input"
+                                            type="text"
+                                            placeholder="ex: finance / photos / keys"
+                                        >
+                                    </div>
+
+                                    <div class="dropbox-field-group">
+                                        <label for="dropbox-files" class="dropbox-label">
+                                            Attach Files / Photos
+                                            <span class="dropbox-label-hint">(local only · max 5 files)</span>
+                                        </label>
+                                        <input
+                                            id="dropbox-files"
+                                            class="dropbox-input dropbox-file-input"
+                                            type="file"
+                                            multiple
+                                            accept="image/*,.pdf,.txt,.zip,.json,.log"
+                                        >
+                                    </div>
+
+                                    <button class="dropbox-add-btn" type="submit">
+                                        + Add Artifact
+                                    </button>
+                                </form>
+
+                                <!-- Vault list -->
+                                <div class="dropbox-list-wrapper">
+                                    <div class="dropbox-list-header">
+                                        <h4 class="dropbox-list-title">Vault Contents</h4>
+                                        <span class="dropbox-list-caption">
+                                            Items are stored locally (sim only). File data is not uploaded.
+                                        </span>
+                                    </div>
+                                    <ul
+                                        id="dropbox-list"
+                                        class="dropbox-list"
+                                        aria-label="Stored Artifacts"
+                                    >
+                                        <!-- Populated by JS -->
+                                    </ul>
+                                </div>
+                            </article>
+                        </section>
+                    </section>
+
+                </main>
+
+                <!-- ==========================
+                     THUMB NAV (BOTTOM DOCK)
+                     ========================== -->
+                <nav
+                    id="thumb-nav"
+                    class="thumb-nav"
+                    aria-label="Primary Thumb Navigation"
+                >
+                    <button
+                        class="nav-item is-active"
+                        data-target-view="mayhem"
+                        aria-label="Mayhem Page"
+                    >
+                        <span class="nav-icon nav-icon-mayhem"></span>
+                        <span class="nav-label">Mayhem</span>
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-target-view="manifest"
+                        aria-label="Manifest Page"
+                    >
+                        <span class="nav-icon nav-icon-manifest"></span>
+                        <span class="nav-label">Manifest</span>
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-target-view="dropbox"
+                        aria-label="Dropbox Page"
+                    >
+                        <span class="nav-icon nav-icon-dropbox"></span>
+                        <span class="nav-label">Dropbox</span>
+                    </button>
+                </nav>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EXECUTION PANEL (BOTTOM SHEET FOR MAYHEM)
+             ===================================================== -->
+        <section
+            id="execution-panel"
+            class="execution-panel"
+            aria-hidden="true"
+        >
+            <div
+                class="execution-backdrop"
+                id="execution-backdrop"
+            ></div>
+
+            <div
+                class="execution-sheet"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="execution-title"
+            >
+                <header class="execution-header">
+                    <div class="execution-title-block">
+                        <h3 id="execution-title">Payload Execution</h3>
+                        <p id="execution-subtitle" class="execution-subtitle">
+                            All execution is simulated. No real-world systems are touched.
+                        </p>
+                    </div>
+                    <button
+                        class="execution-close-btn"
+                        id="execution-close-btn"
+                        aria-label="Close execution panel"
+                    >
+                        ✕
+                    </button>
+                </header>
+
+                <main class="execution-body">
+                    <div class="execution-meta">
+                        <span
+                            class="execution-payload-name"
+                            id="execution-payload-name"
+                        >
+                            Payload
+                        </span>
+                        <span
+                            class="execution-status"
+                            id="execution-status"
+                        >
+                            Initializing…
+                        </span>
+                    </div>
+
+                    <div class="execution-console">
+                        <pre id="execution-log"></pre>
+                    </div>
+
+                    <div class="execution-progress">
+                        <div
+                            class="execution-progress-bar"
+                            id="execution-progress-bar"
+                        ></div>
+                    </div>
+                </main>
+
+                <footer class="execution-footer">
+                    <button
+                        class="execution-primary-btn"
+                        id="execution-primary-btn"
+                    >
+                        FORCE COMPLETE
+                    </button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             JAILBREAK MODAL
+             ===================================================== -->
+        <section
+            id="jailbreak-modal"
+            class="jailbreak-modal"
+            aria-hidden="true"
+        >
+            <div class="jailbreak-backdrop" id="jailbreak-backdrop"></div>
+            <div
+                class="jailbreak-sheet"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="jailbreak-title"
+            >
+                <header class="jailbreak-header">
+                    <h3 id="jailbreak-title">Dopamine Jailbreak</h3>
+                </header>
+                <main id="jailbreak-body" class="jailbreak-body">
+                    <!-- Filled by script.js -->
+                </main>
+                <footer id="jailbreak-footer" class="jailbreak-footer">
+                    <!-- Buttons injected by script.js -->
+                </footer>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             APPLE-STYLE SIGNING OVERLAY
+             ===================================================== -->
+        <section
+            id="signing-overlay"
+            class="signing-overlay"
+            aria-hidden="true"
+        >
+            <div class="signing-dim"></div>
+            <div class="signing-shell">
+                <header class="signing-nav">
+                    <div class="signing-nav-left">
+                        <!-- PNG + glyph fallback so something always appears -->
+                        <span class="signing-apple-glyph">
+                            <img src="apple.png" alt="Apple logo" class="signing-apple-img">
+                        </span>
+                        <span class="signing-nav-title">Apple Security</span>
+                    </div>
+                    <div class="signing-nav-right" id="signing-nav-date">
+                        <!-- Date injected by script.js -->
+                    </div>
+                </header>
+                <main class="signing-main" id="signing-main">
+                    <!-- Initial card + flows injected by script.js -->
+                </main>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             NOTIFICATION TOAST CONTAINER
+             ===================================================== -->
+        <div
+            id="notification-container"
+            aria-live="assertive"
+            aria-atomic="false"
+        ></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
